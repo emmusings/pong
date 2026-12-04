@@ -49,7 +49,7 @@ function showOverlay(nextPhase, text, action) {
   message.textContent = text;
   play.textContent = action;
   overlay.hidden = false;
-  pause.disabled = true;
+  pause.disabled = nextPhase !== 'paused';
   play.focus({ preventScroll: true });
 }
 
@@ -165,7 +165,10 @@ function movePointer(event) {
 }
 
 play.addEventListener('click', start);
-pause.addEventListener('click', pauseMatch);
+pause.addEventListener('click', () => {
+  if (phase === 'paused') start();
+  else pauseMatch();
+});
 window.addEventListener('blur', pauseMatch);
 window.addEventListener('keydown', (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
