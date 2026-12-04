@@ -14,5 +14,5 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000) and select **Start match**. 
 
 ## Controls
 
-- **Move:** `W` / `S`, up / down arrows, or drag on the court.
-- **Pause or resume:** `Space` or the on-screen buttons.
+- **Move:** Up / down arrows.
+- **Pause or resume:** `Space`.
