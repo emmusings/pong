@@ -2,6 +2,8 @@
 
 A browser-based arcade game for one player against the computer. First to seven wins.
 
+[Play Pong online](https://emmusings.github.io/pong/).
+
 ## Run locally
 
 From the project directory, start the server with Python 3:
