@@ -78,7 +78,10 @@ button:disabled { cursor: default; opacity: .55; }
 
 .help { margin-top: .75rem; line-height: 1.8; }
 .pause { background: transparent; color: inherit; border: 0; padding: 0; line-height: inherit; }
-.pause:not(:disabled):hover { color: #fff; }
+.pause:disabled { opacity: 1; }
+.pause:focus-visible { outline: none; }
+.pause:focus-visible kbd { outline: 2px solid currentColor; outline-offset: 1px; }
+.pause:not(:disabled):hover kbd { border-color: currentColor; }
 kbd { border: 1px solid var(--line); padding: .05em .35em; font: inherit; }
 
 .sr-only {
