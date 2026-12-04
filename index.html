@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111510">
+  <title>Pong // Arcade</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">01 / ARCADE CLASSICS</p>
+      <h1>PONG<span>.</span></h1>
+      <p class="subtitle">You, the CPU, and a race to seven.</p>
+    </header>
+
+    <section aria-label="Pong match">
+      <div class="scoreboard" aria-label="Score">
+        <div><span class="label">YOU</span><strong id="player-score">0</strong></div>
+        <div class="cpu"><span class="label">CPU</span><strong id="cpu-score">0</strong></div>
+      </div>
+      <div class="court">
+        <canvas id="court" width="800" height="440" aria-label="Pong court"></canvas>
+        <div class="overlay" id="overlay">
+          <p id="message">Ready to play?</p>
+          <button type="button" id="play">Start match</button>
+        </div>
+      </div>
+      <div class="help">
+        <p><kbd>W</kbd> <kbd>S</kbd> or <kbd>&uarr;</kbd> <kbd>&darr;</kbd> to move. <span>Drag on touchscreens.</span></p>
+        <button type="button" class="pause" id="pause" disabled>Pause <kbd>Space</kbd></button>
+      </div>
+      <p class="sr-only" id="status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

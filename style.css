@@ -1,0 +1,92 @@
+:root {
+  color-scheme: dark;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  background: #111510;
+  color: #eef4e9;
+  --accent: #c7fa73;
+  --muted: #a4b09f;
+  --line: #454f42;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 48px);
+}
+
+main { width: min(100%, 800px, 108vh); }
+header { margin-bottom: clamp(12px, 3vw, 28px); }
+p { margin: 0; }
+.eyebrow, .label { font-size: .75rem; letter-spacing: .15em; }
+.eyebrow { color: var(--accent); }
+
+h1 {
+  margin: .08em 0;
+  font-size: clamp(3rem, 10vw, 5rem);
+  letter-spacing: -.08em;
+  line-height: 1;
+}
+
+h1 span, .scoreboard strong { color: var(--accent); }
+.subtitle, .help { color: var(--muted); font-size: .875rem; }
+
+.scoreboard, .help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.scoreboard { padding: .65rem .85rem; border: 1px solid var(--line); border-bottom: 0; }
+.scoreboard div { display: flex; align-items: baseline; gap: .75rem; }
+.scoreboard .cpu { flex-direction: row-reverse; }
+.scoreboard .cpu strong { color: inherit; }
+.scoreboard strong { font-size: 1.65rem; line-height: 1; }
+
+.court { position: relative; border: 1px solid var(--line); }
+canvas { display: block; width: 100%; height: auto; touch-action: none; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .85rem;
+  background: #111510b8;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  font-weight: 700;
+}
+
+.overlay[hidden] { display: none; }
+
+button {
+  cursor: pointer;
+  font: inherit;
+  border: 1px solid transparent;
+  padding: .65rem .9rem;
+}
+
+button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+button:disabled { cursor: default; opacity: .55; }
+#play { background: var(--accent); color: #111510; font-size: .875rem; font-weight: 700; }
+#play:hover { background: #e0ffab; }
+
+.help { margin-top: .75rem; flex-wrap: wrap; line-height: 1.8; }
+.help span, .pause { white-space: nowrap; }
+.pause { background: transparent; color: inherit; border-color: var(--line); }
+.pause:not(:disabled):hover { color: #fff; }
+kbd { border: 1px solid var(--line); padding: .05em .35em; font: inherit; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

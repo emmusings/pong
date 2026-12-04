@@ -1,0 +1,18 @@
+# Pong
+
+A browser-based arcade game for one player against the computer. First to seven wins.
+
+## Run locally
+
+From the project directory, start the server with Python 3:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) and select **Start match**. No packages or build step are needed. Press `Ctrl+C` in the terminal to stop the server.
+
+## Controls
+
+- **Move:** `W` / `S`, up / down arrows, or drag on the court.
+- **Pause or resume:** `Space` or the on-screen buttons.
