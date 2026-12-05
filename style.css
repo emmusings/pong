@@ -76,7 +76,7 @@ button:disabled { cursor: default; opacity: .55; }
 #play { background: var(--accent); color: #111510; font-size: .875rem; font-weight: 700; }
 #play:hover { background: #e0ffab; }
 
-.help { margin-top: .75rem; line-height: 1.8; }
+.help { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: .75rem; line-height: 1.8; }
 .pause {
   background: transparent;
   color: inherit;
@@ -90,7 +90,6 @@ button:disabled { cursor: default; opacity: .55; }
 .pause:disabled { opacity: 1; }
 .pause:focus-visible { outline: none; }
 .pause:focus-visible kbd { outline: 2px solid currentColor; outline-offset: 1px; }
-.pause:not(:disabled):hover kbd { border-color: currentColor; }
 kbd { border: 1px solid var(--line); padding: .05em .35em; font: inherit; }
 
 @media (max-width: 28rem) {
