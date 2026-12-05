@@ -47,8 +47,8 @@ h1 span, .scoreboard strong { color: var(--accent); }
 .scoreboard .cpu strong { color: inherit; }
 .scoreboard strong { font-size: 1.65rem; line-height: 1; }
 
-.court { position: relative; border: 1px solid var(--line); }
-canvas { display: block; width: 100%; height: auto; touch-action: none; }
+.court { position: relative; border: 1px solid var(--line); touch-action: none; }
+canvas { display: block; width: 100%; height: auto; }
 #court:focus { outline: none; }
 
 .overlay {
@@ -73,24 +73,11 @@ button {
 }
 
 button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-button:disabled { cursor: default; opacity: .55; }
 #play { background: var(--accent); color: #111510; font-size: .875rem; font-weight: 700; }
 #play:hover { background: #e0ffab; }
 
 .help { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: .75rem; line-height: 1.8; }
-.pause {
-  background: transparent;
-  color: inherit;
-  border: 0;
-  padding: 0;
-  min-height: 24px;
-  max-width: 100%;
-  line-height: inherit;
-  text-align: left;
-}
-.pause:disabled { opacity: 1; }
-.pause:focus-visible { outline: none; text-decoration: underline; }
-kbd { font: inherit; }
+kbd { border: 1px solid var(--line); padding: .05em .35em; font: inherit; }
 
 @media (max-width: 28rem) {
   .help { font: clamp(.75rem, 3.75vw, .875rem)/1.8 system-ui, sans-serif; }

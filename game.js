@@ -1,10 +1,10 @@
 const court = document.querySelector('#court');
+const courtArea = court.parentElement;
 const ctx = court.getContext('2d');
 const { width, height } = court;
 const overlay = document.querySelector('#overlay');
 const message = document.querySelector('#message');
 const play = document.querySelector('#play');
-const pause = document.querySelector('#pause');
 const status = document.querySelector('#status');
 const playerScore = document.querySelector('#player-score');
 const cpuScore = document.querySelector('#cpu-score');
@@ -22,7 +22,8 @@ let phase = 'ready';
 let serveIn = 0;
 let lastFrame = 0;
 let frameId;
-let pointerId = null;
+let pointer = null;
+let tappedPhase = null;
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 const paddleY = (y) => clamp(y, 0, height - paddleHeight);
@@ -45,11 +46,11 @@ function showOverlay(nextPhase, text, action) {
   phase = nextPhase;
   cancelAnimationFrame(frameId);
   keys.clear();
-  pointerId = null;
+  pointer = null;
+  tappedPhase = null;
   message.textContent = text;
   play.textContent = action;
   overlay.hidden = false;
-  pause.disabled = nextPhase !== 'paused';
   play.focus({ preventScroll: true });
 }
 
@@ -78,7 +79,6 @@ function start() {
     status.textContent = 'Match resumed.';
   }
   phase = 'playing';
-  pause.disabled = false;
   overlay.hidden = true;
   court.focus({ preventScroll: true });
   lastFrame = performance.now();
@@ -159,16 +159,17 @@ function frame(timestamp) {
 }
 
 function movePointer(event) {
-  if (event.pointerId !== pointerId) return;
+  if (event.pointerId !== pointer?.id) return;
+  if (!pointer.dragging) {
+    if (Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y) < 8) return;
+    pointer.dragging = true;
+  }
+  if (phase !== 'playing') return;
   const bounds = court.getBoundingClientRect();
   player.y = paddleY((event.clientY - bounds.top) * height / bounds.height - paddleHeight / 2);
 }
 
 play.addEventListener('click', start);
-pause.addEventListener('click', () => {
-  if (phase === 'paused') start();
-  else pauseMatch();
-});
 window.addEventListener('blur', pauseMatch);
 window.addEventListener('keydown', (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -184,15 +185,36 @@ window.addEventListener('keydown', (event) => {
   }
 });
 window.addEventListener('keyup', (event) => keys.delete(event.key.toLowerCase()));
-court.addEventListener('pointerdown', (event) => {
-  if (phase !== 'playing' || pointerId !== null || event.button !== 0) return;
-  pointerId = event.pointerId;
-  court.setPointerCapture(pointerId);
-  movePointer(event);
+courtArea.addEventListener('pointerdown', (event) => {
+  tappedPhase = null;
+  const isTouch = event.pointerType === 'touch';
+  const canUseCourt = phase === 'playing' || (phase === 'paused' && isTouch);
+  if (!canUseCourt || event.target === play || pointer !== null || event.button !== 0) return;
+  pointer = {
+    id: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    dragging: !isTouch,
+  };
+  courtArea.setPointerCapture(pointer.id);
+  if (pointer.dragging) movePointer(event);
 });
-court.addEventListener('pointermove', movePointer);
-court.addEventListener('lostpointercapture', (event) => {
-  if (event.pointerId === pointerId) pointerId = null;
+courtArea.addEventListener('pointermove', movePointer);
+courtArea.addEventListener('pointerup', (event) => {
+  if (event.pointerId !== pointer?.id) return;
+  movePointer(event);
+  if (!pointer.dragging) tappedPhase = phase;
+  pointer = null;
+});
+courtArea.addEventListener('click', (event) => {
+  if (event.detail === 0 || tappedPhase !== phase) return;
+  tappedPhase = null;
+  event.stopPropagation();
+  if (phase === 'paused') start();
+  else pauseMatch();
+}, { capture: true });
+courtArea.addEventListener('lostpointercapture', (event) => {
+  if (event.pointerId === pointer?.id) pointer = null;
 });
 
 resetServe(1);
