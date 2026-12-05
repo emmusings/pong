@@ -49,6 +49,7 @@ h1 span, .scoreboard strong { color: var(--accent); }
 
 .court { position: relative; border: 1px solid var(--line); }
 canvas { display: block; width: 100%; height: auto; touch-action: none; }
+#court:focus { outline: none; }
 
 .overlay {
   position: absolute;
@@ -88,9 +89,8 @@ button:disabled { cursor: default; opacity: .55; }
   text-align: left;
 }
 .pause:disabled { opacity: 1; }
-.pause:focus-visible { outline: none; }
-.pause:focus-visible kbd { outline: 2px solid currentColor; outline-offset: 1px; }
-kbd { border: 1px solid var(--line); padding: .05em .35em; font: inherit; }
+.pause:focus-visible { outline: none; text-decoration: underline; }
+kbd { font: inherit; }
 
 @media (max-width: 28rem) {
   .help { font: clamp(.75rem, 3.75vw, .875rem)/1.8 system-ui, sans-serif; }

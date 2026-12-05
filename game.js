@@ -79,8 +79,8 @@ function start() {
   }
   phase = 'playing';
   pause.disabled = false;
-  pause.focus({ preventScroll: true });
   overlay.hidden = true;
+  court.focus({ preventScroll: true });
   lastFrame = performance.now();
   frameId = requestAnimationFrame(frame);
 }
