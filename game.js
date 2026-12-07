@@ -187,17 +187,15 @@ window.addEventListener('keydown', (event) => {
 window.addEventListener('keyup', (event) => keys.delete(event.key.toLowerCase()));
 courtArea.addEventListener('pointerdown', (event) => {
   tappedPhase = null;
-  const isTouch = event.pointerType === 'touch';
-  const canUseCourt = phase === 'playing' || (phase === 'paused' && isTouch);
+  const canUseCourt = phase === 'playing' || phase === 'paused';
   if (!canUseCourt || event.target === play || pointer !== null || event.button !== 0) return;
   pointer = {
     id: event.pointerId,
     x: event.clientX,
     y: event.clientY,
-    dragging: !isTouch,
+    dragging: false,
   };
   courtArea.setPointerCapture(pointer.id);
-  if (pointer.dragging) movePointer(event);
 });
 courtArea.addEventListener('pointermove', movePointer);
 courtArea.addEventListener('pointerup', (event) => {
